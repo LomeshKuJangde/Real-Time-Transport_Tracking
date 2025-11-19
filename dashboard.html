@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+    <link rel="stylesheet" href="dashboard.css" />
+  </head>
+  <body>
+    <div class="dashboard-container">
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <h3><i class="fas fa-bus-alt"></i>Admin Panel</h3>
+        </div>
+        <nav class="sidebar-nav">
+          <ul>
+            <li>
+              <a href="#dashboard" class="nav-item active"
+                ><i class="fas fa-tachometer-alt"></i><span>Dashboard</span></a
+              >
+            </li>
+
+            <li class="nav-dropdown">
+              <a href="#" class="nav-item"
+                ><i class="fas fa-bus"></i><span>Buses</span
+                ><i class="fas fa-chevron-down dropdown-arrow"></i
+              ></a>
+              <ul class="sub-menu">
+                <li>
+                  <a href="#bus-list" class="nav-item"><span>Bus List</span></a>
+                </li>
+                <li>
+                  <a href="#add-bus" class="nav-item"><span>Add Bus</span></a>
+                </li>
+                <li>
+                  <a href="#bus-coach" class="nav-item"
+                    ><span>Bus Coach</span></a
+                  >
+                </li>
+              </ul>
+            </li>
+
+            <li class="nav-dropdown">
+              <a href="#" class="nav-item"
+                ><i class="fas fa-id-card"></i><span>Drivers</span
+                ><i class="fas fa-chevron-down dropdown-arrow"></i
+              ></a>
+              <ul class="sub-menu">
+                <li>
+                  <a href="#driver-list" class="nav-item"
+                    ><span>Driver List</span></a
+                  >
+                </li>
+                <li>
+                  <a href="#add-driver" class="nav-item"
+                    ><span>Add Driver</span></a
+                  >
+                </li>
+              </ul>
+            </li>
+
+            <li class="nav-dropdown">
+              <a href="#" class="nav-item">
+                <i class="fas fa-route"></i>
+                <span>Route Management</span>
+                <i class="fas fa-chevron-down dropdown-arrow"></i>
+              </a>
+              <ul class="sub-menu">
+                <li>
+                  <a href="#stop-management" class="nav-item"
+                    ><span>Stop Management</span></a
+                  >
+                </li>
+                <li>
+                  <a href="#route-list" class="nav-item"
+                    ><span>Route List</span></a
+                  >
+                </li>
+                <li>
+                  <a href="#add-route" class="nav-item"
+                    ><span>Add Route</span></a
+                  >
+                </li>
+              </ul>
+            </li>
+
+            <li>
+              <a href="#tracking" class="nav-item"
+                ><i class="fas fa-map-marker-alt"></i><span>Tracking</span></a
+              >
+            </li>
+            <li>
+              <a href="#analytics" class="nav-item"
+                ><i class="fas fa-chart-bar"></i
+                ><span>Analytics & Reports</span></a
+              >
+            </li>
+            <li>
+              <a href="#broadcast" class="nav-item"
+                ><i class="fas fa-bullhorn"></i><span>Broadcast</span></a
+              >
+            </li>
+
+            <li class="nav-dropdown">
+              <a href="#" class="nav-item"
+                ><i class="fas fa-cog"></i><span>Settings</span
+                ><i class="fas fa-chevron-down dropdown-arrow"></i
+              ></a>
+              <ul class="sub-menu">
+                <li>
+                  <a href="#general-settings" class="nav-item"
+                    ><span>General Settings</span></a
+                  >
+                </li>
+              </ul>
+            </li>
+
+            <li class="nav-dropdown">
+              <a href="#" class="nav-item"
+                ><i class="fas fa-user-shield"></i><span>Admin</span
+                ><i class="fas fa-chevron-down dropdown-arrow"></i
+              ></a>
+              <ul class="sub-menu">
+                <li>
+                  <a href="#admin-management" class="nav-item"
+                    ><span>Admin Management</span></a
+                  >
+                </li>
+                <li>
+                  <a href="#add-admin" class="nav-item"
+                    ><span>Add Admin</span></a
+                  >
+                </li>
+              </ul>
+            </li>
+
+            <li>
+              <a href="#change-password" class="nav-item"
+                ><i class="fas fa-key"></i><span>Change Password</span></a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="sidebar-footer">
+          <a href="#" id="logout-button" class="nav-item"
+            ><i class="fas fa-sign-out-alt"></i><span>Logout</span></a
+          >
+        </div>
+      </aside>
+
+      <div class="main-wrapper">
+        <header class="top-header">
+          <h1 id="page-title">Dashboard</h1>
+          <div class="breadcrumbs">
+            <a href="#">Home</a> /
+            <span id="breadcrumb-current">Dashboard</span>
+          </div>
+        </header>
+        <main class="content-area">
+          <div id="dashboard" class="content-section active">
+            <div class="stat-cards-container">
+              <div class="stat-card">
+                <div class="card-icon" style="background-color: #3498db">
+                  <i class="fas fa-bus"></i>
+                </div>
+                <div class="card-info">
+                  <p>Total Buses</p>
+                  <h3 id="total-buses">12</h3>
+                </div>
+              </div>
+              <div class="stat-card">
+                <div class="card-icon" style="background-color: #2ecc71">
+                  <i class="fas fa-id-card"></i>
+                </div>
+                <div class="card-info">
+                  <p>Total Drivers</p>
+                  <h3 id="total-drivers">8</h3>
+                </div>
+              </div>
+              <div class="stat-card">
+                <div class="card-icon" style="background-color: #f39c12">
+                  <i class="fas fa-map-signs"></i>
+                </div>
+                <div class="card-info">
+                  <p>Total Bus Stops</p>
+                  <h3 id="total-stops">45</h3>
+                </div>
+              </div>
+            </div>
+
+            <div class="table-row">
+              <div class="card table-card">
+                <div class="card-header">
+                  <h2>Bus Current Location</h2>
+                </div>
+                <div class="card-body">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Name</th>
+                        <th>Current Location</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>HIMSUTA</td>
+                        <td>
+                          <span class="status-badge status-warning"
+                            >Location Not Updated</span
+                          >
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>HIMSUTA</td>
+                        <td>
+                          <span class="status-badge status-warning"
+                            >Location Not Updated</span
+                          >
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="card table-card">
+                <div class="card-header">
+                  <h2>Bus Running Status</h2>
+                </div>
+                <div class="card-body">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Name</th>
+                        <th>Status</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td colspan="2">No data available in table</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="bus-list" class="content-section">
+            <div class="card">
+              <div class="card-header">
+                <h2>Bus List</h2>
+              </div>
+              <div class="card-body">
+                <div class="table-responsive">
+                  <table id="bus-list-table">
+                    <thead>
+                      <tr>
+                        <th>S.No</th>
+                        <th>Registration No.</th>
+                        <th>Category</th>
+                        <th>Model</th>
+                        <th>Coach</th>
+                        <th>Expiry Date</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                      </tr>
+                    </thead>
+                    <tbody id="bus-list-body"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="add-bus" class="content-section">
+            <div class="card">
+              <div class="card-header">
+                <h2>Add New Bus</h2>
+              </div>
+              <div class="card-body">
+                <form id="add-bus-form">
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label for="registrationNumber"
+                        >Bus Registration No.*</label
+                      ><input type="text" id="registrationNumber" required />
+                    </div>
+                    <div class="form-group">
+                      <label for="fleetCategory">Fleet Category*</label
+                      ><input type="text" id="fleetCategory" required />
+                    </div>
+                    <div class="form-group">
+                      <label for="model">Model*</label
+                      ><input type="text" id="model" required />
+                    </div>
+                  </div>
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label for="busCoach">Bus Coach*</label
+                      ><input type="text" id="busCoach" required />
+                    </div>
+                    <div class="form-group">
+                      <label for="fuelType">Fuel Type*</label
+                      ><input type="text" id="fuelType" required />
+                    </div>
+                    <div class="form-group">
+                      <label for="emissionStandards">Emission Standards*</label
+                      ><input type="text" id="emissionStandards" required />
+                    </div>
+                  </div>
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label for="chassisNo">Chassis No.*</label
+                      ><input type="text" id="chassisNo" required />
+                    </div>
+                    <div class="form-group">
+                      <label for="engineNo">Engine No.*</label
+                      ><input type="text" id="engineNo" required />
+                    </div>
+                    <div class="form-group">
+                      <label for="registrationExpiryDate"
+                        >Registration Expiry Date*</label
+                      ><input
+                        type="date"
+                        id="registrationExpiryDate"
+                        required
+                      />
+                    </div>
+                  </div>
+                  <hr />
+                  <h3 class="form-section-title">API Details (Optional)</h3>
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label for="busColor">Bus Color (for map)</label
+                      ><input type="color" id="busColor" value="#F399EB" />
+                    </div>
+                    <div class="form-group">
+                      <label for="apiUrl">API URL</label
+                      ><input type="text" id="apiUrl" />
+                    </div>
+                    <div class="form-group">
+                      <label for="apiUsername">API Username</label
+                      ><input type="text" id="apiUsername" />
+                    </div>
+                    <div class="form-group">
+                      <label for="apiPassword">API Password</label
+                      ><input type="text" id="apiPassword" />
+                    </div>
+                  </div>
+                  <button type="submit" class="btn btn-primary">Add Bus</button>
+                  <p id="bus-form-message"></p>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <div id="bus-coach" class="content-section">
+            <div class="card">
+              <div class="card-header">
+                <h2>Add New Bus Coach</h2>
+              </div>
+              <div class="card-body">
+                <form id="add-coach-form">
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label for="coach-name">Coach Name*</label
+                      ><input type="text" id="coach-name" required />
+                    </div>
+                    <div class="form-group">
+                      <label for="coach-description">Description</label
+                      ><input type="text" id="coach-description" />
+                    </div>
+                  </div>
+                  <button type="submit" class="btn btn-primary">
+                    Add Bus Coach
+                  </button>
+                  <p id="coach-form-message"></p>
+                </form>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <h2>Existing Bus Coaches</h2>
+              </div>
+              <div class="card-body">
+                <div class="table-responsive">
+                  <table id="coach-list-table">
+                    <thead>
+                      <tr>
+                        <th>S.No</th>
+                        <th>Name</th>
+                        <th>Description</th>
+                        <th>Created Date</th>
+                        <th>Action</th>
+                      </tr>
+                    </thead>
+                    <tbody id="coach-list-body"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="driver-list" class="content-section">
+            <div class="card">
+              <div class="card-header">
+                <h2>Driver List</h2>
+              </div>
+              <div class="card-body">
+                <div class="table-responsive">
+                  <table id="driver-list-table">
+                    <thead>
+                      <tr>
+                        <th>S.No</th>
+                        <th>Name</th>
+                        <th>Mobile</th>
+                        <th>License No.</th>
+                        <th>License Exp Date</th>
+                        <th>Date of Joining</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                      </tr>
+                    </thead>
+                    <tbody id="driver-list-body"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="add-driver" class="content-section">
+            <div class="card">
+              <div class="card-header">
+                <h2>Add New Driver</h2>
+              </div>
+              <div class="card-body">
+                <form id="add-driver-form">
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label>Driver Name*</label
+                      ><input type="text" id="driver-fullName" required />
+                    </div>
+                    <div class="form-group">
+                      <label>Mobile*</label
+                      ><input type="tel" id="driver-phoneNumber" required />
+                    </div>
+                    <div class="form-group">
+                      <label>Age*</label
+                      ><input type="number" id="driver-age" required />
+                    </div>
+                  </div>
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label>License No*</label
+                      ><input type="text" id="driver-licenseNumber" required />
+                    </div>
+                    <div class="form-group">
+                      <label>License Expiry Date*</label
+                      ><input
+                        type="date"
+                        id="driver-licenseExpiryDate"
+                        required
+                      />
+                    </div>
+                    <div class="form-group">
+                      <label>Total Experience (Years)*</label
+                      ><input
+                        type="number"
+                        id="driver-totalExperience"
+                        required
+                      />
+                    </div>
+                  </div>
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label>Date of Joining*</label
+                      ><input type="date" id="driver-dateOfJoining" required />
+                    </div>
+                    <div class="form-group">
+                      <label>Reference/Notes</label
+                      ><input type="text" id="driver-referenceNotes" />
+                    </div>
+                    <div class="form-group">
+                      <label>Driver Status</label>
+                      <select id="driver-status">
+                        <option value="active">Active</option>
+                        <option value="inactive" selected>Inactive</option>
+                        <option value="on-leave">On Leave</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="form-row">
+                    <div class="form-group" style="flex-grow: 2">
+                      <label>Address*</label
+                      ><input type="text" id="driver-address" required />
+                    </div>
+                  </div>
+                  <button type="submit" class="btn btn-primary">
+                    Add Driver
+                  </button>
+                  <p id="driver-form-message"></p>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <div id="add-route" class="content-section">
+            <div class="card">
+              <div class="card-header">
+                <h2>Create New Route</h2>
+              </div>
+              <div class="card-body">
+                <form id="add-route-form">
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label>Route ID*</label
+                      ><input
+                        type="text"
+                        id="route-id"
+                        placeholder="e.g. 5A"
+                        required
+                      />
+                    </div>
+                    <div class="form-group">
+                      <label>Distance (KM)*</label
+                      ><input type="number" id="route-distance" required />
+                    </div>
+                    <div class="form-group">
+                      <label>Est. Time*</label
+                      ><input
+                        type="text"
+                        id="route-time"
+                        placeholder="e.g. 45 mins"
+                        required
+                      />
+                    </div>
+                  </div>
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label>Start Location*</label
+                      ><input type="text" id="route-start" required />
+                    </div>
+                    <div class="form-group">
+                      <label>End Location*</label
+                      ><input type="text" id="route-end" required />
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label
+                      >Select Stops (Hold Ctrl/Cmd to select multiple)*</label
+                    >
+                    <select
+                      id="route-stops"
+                      multiple
+                      required
+                      style="height: 150px"
+                    >
+                      <option disabled>Loading stops...</option>
+                    </select>
+                    <small style="color: #777"
+                      >Select stops in the order the bus visits them.</small
+                    >
+                  </div>
+                  <button type="submit" class="btn btn-primary">
+                    Create Route
+                  </button>
+                  <p id="route-form-message"></p>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <div id="stop-management" class="content-section">
+            <div class="card">
+              <div class="card-header">
+                <h2>Add New Bus Stop</h2>
+              </div>
+              <div class="card-body">
+                <form id="add-stop-form">
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label>Stop Name*</label
+                      ><input
+                        type="text"
+                        id="stop-name"
+                        placeholder="e.g. Central Station"
+                        required
+                      />
+                    </div>
+                    <div class="form-group">
+                      <label>Address / Location*</label
+                      ><input
+                        type="text"
+                        id="stop-address"
+                        placeholder="e.g. MG Road"
+                        required
+                      />
+                    </div>
+                  </div>
+                  <button type="submit" class="btn btn-primary">
+                    Add Stop
+                  </button>
+                  <p id="stop-form-message"></p>
+                </form>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <h2>Existing Bus Stops</h2>
+              </div>
+              <div class="card-body">
+                <div class="table-responsive">
+                  <table id="stop-list-table">
+                    <thead>
+                      <tr>
+                        <th>S.No</th>
+                        <th>Stop Name</th>
+                        <th>Address</th>
+                        <th>Action</th>
+                      </tr>
+                    </thead>
+                    <tbody id="stop-list-body"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="route-list" class="content-section">
+            <div class="card">
+              <div class="card-header">
+                <h2>Route List</h2>
+              </div>
+              <div class="card-body">
+                <div class="table-responsive">
+                  <table id="route-list-table">
+                    <thead>
+                      <tr>
+                        <th>Route ID</th>
+                        <th>Start - End</th>
+                        <th>Stops</th>
+                        <th>Distance</th>
+                        <th>Time</th>
+                        <th>Action</th>
+                      </tr>
+                    </thead>
+                    <tbody id="route-list-body"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="tracking" class="content-section">
+            <div class="card">
+              <div class="card-header">
+                <h2>Live Bus Tracking</h2>
+              </div>
+              <div class="card-body" style="padding: 0">
+                <div id="map"></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="analytics" class="content-section">
+            <div class="card">
+              <div class="card-header">
+                <h2>Performance Analytics</h2>
+              </div>
+              <div class="card-body">
+                <div style="display: flex; flex-wrap: wrap; gap: 20px">
+                  <div style="flex: 1; min-width: 300px">
+                    <canvas id="occupancyChart"></canvas>
+                  </div>
+
+                  <div style="flex: 1; min-width: 300px">
+                    <canvas id="driverPerformanceChart"></canvas>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="broadcast" class="content-section">
+            <div class="card">
+              <div class="card-header">
+                <h2>Send Broadcast Message</h2>
+              </div>
+              <div class="card-body">
+                <form id="broadcast-form">
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label>Title / Subject*</label>
+                      <input
+                        type="text"
+                        id="notif-title"
+                        placeholder="e.g. Traffic Alert"
+                        required
+                      />
+                    </div>
+                    <div class="form-group">
+                      <label>Priority</label>
+                      <select id="notif-priority">
+                        <option value="normal">Normal (Info)</option>
+                        <option value="high">High (Warning)</option>
+                        <option value="emergency">Emergency (Critical)</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label>Message*</label>
+                    <textarea
+                      id="notif-message"
+                      rows="4"
+                      style="
+                        width: 100%;
+                        padding: 10px;
+                        border: 1px solid #ddd;
+                        border-radius: 4px;
+                      "
+                      placeholder="Type your message to all drivers here..."
+                      required
+                    ></textarea>
+                  </div>
+                  <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-paper-plane"></i> Send Broadcast
+                  </button>
+                  <p id="notif-form-message"></p>
+                </form>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2>Recent Broadcast History</h2>
+              </div>
+              <div class="card-body">
+                <div class="table-responsive">
+                  <table id="notif-list-table">
+                    <thead>
+                      <tr>
+                        <th>Time</th>
+                        <th>Priority</th>
+                        <th>Title</th>
+                        <th>Message</th>
+                      </tr>
+                    </thead>
+                    <tbody id="notif-list-body"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="general-settings" class="content-section">
+            <div class="card">
+              <div class="card-header">
+                <h2>General Configuration</h2>
+              </div>
+              <div class="card-body">
+                <form id="settings-form">
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label>Corporation Name</label>
+                      <input
+                        type="text"
+                        id="set-corpName"
+                        placeholder="e.g. City Transport"
+                      />
+                    </div>
+                    <div class="form-group">
+                      <label>Contact Email</label>
+                      <input
+                        type="email"
+                        id="set-email"
+                        placeholder="admin@transport.com"
+                      />
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label>Office Address</label>
+                    <input
+                      type="text"
+                      id="set-address"
+                      placeholder="123 Main St, City"
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label>Google Maps API Key (Optional)</label>
+                    <input
+                      type="text"
+                      id="set-apiKey"
+                      placeholder="AIzaSy..."
+                    />
+                  </div>
+                  <button type="submit" class="btn btn-primary">
+                    Save Settings
+                  </button>
+                  <p id="settings-message"></p>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <div id="admin-management" class="content-section">
+            <div class="card">
+              <div class="card-header">
+                <h2>Admin Users</h2>
+              </div>
+              <div class="card-body">
+                <div class="table-responsive">
+                  <table id="admin-list-table">
+                    <thead>
+                      <tr>
+                        <th>S.No</th>
+                        <th>Email / Username</th>
+                        <th>Role</th>
+                        <th>Action</th>
+                      </tr>
+                    </thead>
+                    <tbody id="admin-list-body"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="add-admin" class="content-section">
+            <div class="card">
+              <div class="card-header">
+                <h2>Create New Admin User</h2>
+              </div>
+              <div class="card-body">
+                <form id="add-admin-form">
+                  <div class="form-group">
+                    <label>Email Address*</label>
+                    <input
+                      type="email"
+                      id="admin-email"
+                      placeholder="newuser@example.com"
+                      required
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label>Password*</label>
+                    <input
+                      type="password"
+                      id="admin-password"
+                      placeholder="Secure Password"
+                      required
+                    />
+                  </div>
+                  <button type="submit" class="btn btn-primary">
+                    Create Admin
+                  </button>
+                  <p id="admin-form-message"></p>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <div id="add-admin" class="content-section">
+            <h2>Add Admin Page</h2>
+          </div>
+          <div id="change-password" class="content-section">
+            <div class="card" style="max-width: 500px; margin: 0 auto">
+              <div class="card-header">
+                <h2>Change Your Password</h2>
+              </div>
+              <div class="card-body">
+                <form id="change-pass-form">
+                  <div class="form-group">
+                    <label>Your Email Address*</label>
+                    <input
+                      type="email"
+                      id="cp-email"
+                      placeholder="Confirm your email"
+                      required
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label>Current Password*</label>
+                    <input
+                      type="password"
+                      id="cp-current"
+                      placeholder="Enter current password"
+                      required
+                    />
+                  </div>
+                  <hr />
+                  <div class="form-group">
+                    <label>New Password*</label>
+                    <input
+                      type="password"
+                      id="cp-new"
+                      placeholder="Enter new password"
+                      required
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label>Confirm New Password*</label>
+                    <input
+                      type="password"
+                      id="cp-confirm"
+                      placeholder="Repeat new password"
+                      required
+                    />
+                  </div>
+                  <button type="submit" class="btn btn-primary">
+                    Update Password
+                  </button>
+                  <p id="cp-message"></p>
+                </form>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <div id="edit-bus-modal" class="modal-overlay">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Edit Bus Details</h2>
+          <button id="close-modal-button" class="close-button">&times;</button>
+        </div>
+        <div class="modal-body">
+          <form id="edit-bus-form">
+            <input type="hidden" id="edit-bus-id" />
+
+            <div class="form-row">
+              <div class="form-group">
+                <label>Registration No.*</label
+                ><input type="text" id="edit-registrationNumber" required />
+              </div>
+              <div class="form-group">
+                <label>Fleet Category*</label
+                ><input type="text" id="edit-fleetCategory" required />
+              </div>
+              <div class="form-group">
+                <label>Model*</label
+                ><input type="text" id="edit-model" required />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Bus Coach*</label
+                ><input type="text" id="edit-busCoach" required />
+              </div>
+              <div class="form-group">
+                <label>Fuel Type*</label
+                ><input type="text" id="edit-fuelType" required />
+              </div>
+              <div class="form-group">
+                <label>Emission Standards*</label
+                ><input type="text" id="edit-emissionStandards" required />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Chassis No.*</label
+                ><input type="text" id="edit-chassisNo" required />
+              </div>
+              <div class="form-group">
+                <label>Engine No.*</label
+                ><input type="text" id="edit-engineNo" required />
+              </div>
+              <div class="form-group">
+                <label>Registration Expiry Date*</label
+                ><input type="date" id="edit-registrationExpiryDate" required />
+              </div>
+            </div>
+            <hr />
+            <h3 class="form-section-title">API Details (Optional)</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Bus Color</label
+                ><input type="color" id="edit-busColor" />
+              </div>
+              <div class="form-group">
+                <label>API URL</label><input type="text" id="edit-apiUrl" />
+              </div>
+              <div class="form-group">
+                <label>API Username</label
+                ><input type="text" id="edit-apiUsername" />
+              </div>
+              <div class="form-group">
+                <label>API Password</label
+                ><input type="text" id="edit-apiPassword" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="edit-isActive">Status</label>
+              <select id="edit-isActive">
+                <option value="true">Active</option>
+                <option value="false">Inactive</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary">Save Changes</button>
+            <p id="edit-bus-form-message"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div id="edit-driver-modal" class="modal-overlay">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Edit Driver Details</h2>
+          <button class="close-button">&times;</button>
+        </div>
+        <div class="modal-body">
+          <form id="edit-driver-form">
+            <input type="hidden" id="edit-driver-id" />
+            <div class="form-row">
+              <div class="form-group">
+                <label>Driver Name*</label
+                ><input type="text" id="edit-driver-fullName" required />
+              </div>
+              <div class="form-group">
+                <label>Mobile*</label
+                ><input type="tel" id="edit-driver-phoneNumber" required />
+              </div>
+              <div class="form-group">
+                <label>Age*</label
+                ><input type="number" id="edit-driver-age" required />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>License No*</label
+                ><input type="text" id="edit-driver-licenseNumber" required />
+              </div>
+              <div class="form-group">
+                <label>License Expiry Date*</label
+                ><input
+                  type="date"
+                  id="edit-driver-licenseExpiryDate"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label>Total Experience*</label
+                ><input
+                  type="number"
+                  id="edit-driver-totalExperience"
+                  required
+                />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Date of Joining*</label
+                ><input type="date" id="edit-driver-dateOfJoining" required />
+              </div>
+              <div class="form-group">
+                <label>Reference/Notes</label
+                ><input type="text" id="edit-driver-referenceNotes" />
+              </div>
+              <div class="form-group">
+                <label>Driver Status</label>
+                <select id="edit-driver-status">
+                  <option value="active">Active</option>
+                  <option value="inactive">Inactive</option>
+                  <option value="on-leave">On Leave</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group" style="flex-grow: 2">
+                <label>Address*</label
+                ><input type="text" id="edit-driver-address" required />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary">Save Changes</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="dashboard.js"></script>
+  </body>
+</html>
